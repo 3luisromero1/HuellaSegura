@@ -1,0 +1,348 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HuellaSegura 3.0 | Central de protección animal</title><meta name="description" content="Prototipo académico para registrar y dar seguimiento a reportes de animales en riesgo.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f1;color:#18342c;font:15px/1.5 system-ui,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:224px;background:#123a30;color:white;padding:26px 16px}aside h2{display:flex;align-items:center;gap:10px;margin:0 0 28px;font-size:22px}.logo{display:grid;place-items:center;background:#c0edce;color:#133c30;border-radius:11px;width:42px;height:42px}.logo svg{width:25px;fill:currentColor}nav{display:grid;gap:6px}button{font:inherit;cursor:pointer}nav button{background:none;border:0;color:white;text-align:left;border-radius:8px;padding:10px 13px}nav button:hover,nav button.active{background:#30594b}main{margin-left:224px;padding:22px clamp(16px,4vw,54px);max-width:1650px}header,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}header{padding-bottom:24px}.tag{display:inline-block;padding:4px 10px;border-radius:30px;background:#d8f4e5;color:#144c3b;font-weight:750;font-size:12px}.Urgente,.error{background:#fce6e2;color:#962d23}.Prioritaria{background:#ffefd1;color:#765018}.hero{overflow:hidden;position:relative;background:radial-gradient(ellipse at right,#37785f,transparent 64%),#153f34;color:white;padding:clamp(24px,5vw,55px);border-radius:21px;margin-bottom:18px}.hero>*{position:relative}.hero svg{position:absolute;right:-20px;bottom:-58px;width:290px;fill:#d2f5d8;opacity:.14;transform:rotate(-20deg)}.hero h1{font-size:clamp(36px,5vw,67px);max-width:700px;letter-spacing:-.065em;margin:12px 0}.hero p{max-width:490px;color:#e3f4e9;font-size:17px}.hero .btn{background:#c4f0d3;color:#103c2c}.hero .secondary{background:#154536;color:white;border-color:#94baaa}h1{font-size:36px;line-height:1.06;margin:0 0 10px;letter-spacing:-.04em}h2{font-size:21px;margin:0 0 10px}h3{margin-bottom:7px}.muted,footer{color:#4b665e}.intro{margin:0 0 22px}.btn{display:inline-block;border:1px solid #164838;background:#164838;color:white;border-radius:9px;padding:8px 13px;font-weight:650}.secondary{color:#164838;background:white;border-color:#b9cfc2}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.cards,.grid,.fields,.stack{display:grid;gap:13px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}.grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.fields{grid-template-columns:1fr 1fr}.panel,.card{min-width:0;background:white;border:1px solid #d2e2d8;border-radius:14px;padding:17px}.card strong{display:block;font-size:clamp(19px,2.3vw,31px);letter-spacing:-.04em}.line{border-top:1px solid #d7e6dc;padding:11px 0}.link{border:0;padding:0;background:none;color:#16503d;text-decoration:underline;text-underline-offset:3px;font-weight:750;text-align:left}.full{grid-column:1/-1}label{display:grid;gap:5px;font-weight:650}input,select,textarea{font:inherit;width:100%;min-width:0;border:1px solid #a5c0b2;border-radius:7px;padding:8px 9px;background:white;color:#18342c}textarea{min-height:88px;resize:vertical}fieldset{margin:0;border:1px solid #c0d6c9;border-radius:8px}legend{font-weight:700}.check{display:flex;align-items:center;gap:7px;font-weight:500}.check input{width:auto}.notice{padding:10px 13px;border-radius:9px;background:#e0f1e6;margin:10px 0}.error{padding:8px;border-radius:8px}.notice:empty,.error:empty{display:none}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:8px;border-bottom:1px solid #dae7df}th{color:#4b665e;white-space:nowrap}td input[type=number]{width:74px}summary{cursor:pointer;font-weight:750}.bar{background:#dfebe3;border-radius:10px;height:8px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:#388b68}.evidence{display:block;max-width:100%;max-height:280px;object-fit:contain}dialog{width:min(650px,calc(100% - 24px));max-height:90vh;border:1px solid #c8dcd0;border-radius:15px;padding:20px;color:inherit}dialog::backdrop{background:#112f29a6}footer{margin:22px 0;font-size:13px}:focus-visible{outline:3px solid #a86b12;outline-offset:2px}@media(max-width:850px){aside{position:static;width:auto;padding:13px}aside h2{margin:0 0 10px}nav{display:flex;flex-wrap:wrap}nav button{padding:7px 9px}main{margin:0}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid,.fields{grid-template-columns:1fr}.hero svg{width:180px}.panel,.card{padding:12px}}
+ 
+:root{--navy:#111c32;--white:#fff;--blue:#2635b0;--indigo:#e8eaff;--coral:#ffbd98;--slate:#526079}
+body{background:#eef1f8;color:#16243b}aside{background:var(--navy);width:225px;padding:30px 17px;border-right:1px solid #34435e}aside h2{letter-spacing:-.04em}.logo{background:#cbd0ff;color:#232e9d}nav button{color:#d9e2fc;font-weight:630;padding-left:14px}nav button:hover,nav button.active{background:#303d63;color:white}nav button.active{box-shadow:inset 3px 0 #adb6ff}header{font-size:13px;letter-spacing:.02em}main{margin-left:225px}h1,h2,h3{color:inherit}.muted,footer{color:var(--slate)}.btn{background:#2936ac;border-color:#2936ac}.secondary{background:#fff;color:#2936ac;border-color:#c6cee5}.panel,.card{border-color:#d9e0f0;box-shadow:0 5px 16px #142a5510}.tag{background:#e5eaff;color:#29348b}.Urgente,.error{background:#ffeadf;color:#9d361b}.Prioritaria{background:#fff2cb;color:#79500a}.line,th,td{border-color:#e2e7f2}.link{color:#29369f}input,select,textarea,fieldset{border-color:#b8c4dc;color:#16243b}.notice{background:#e5eaff}.bar{background:#e9ecfb}.bar i{background:#6777e8}.hero{background:radial-gradient(ellipse at 93% 20%,#3d4aca,transparent 63%),#162044;padding:34px 37px;display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,30%);gap:24px;align-items:center}.hero h1{font-size:clamp(35px,4.2vw,62px);max-width:700px;margin:11px 0}.hero p{color:#e2e8ff;margin:12px 0 18px}.hero .btn{background:#ffbd98;color:#302014;border-color:#ffbd98}.hero .secondary{background:transparent;color:white;border-color:#a8b3eb}.hero svg{position:static;width:100%;height:auto;max-height:215px;max-width:260px;opacity:1;transform:none;fill:none}.hero-art{display:grid;place-items:center}.territories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 17px}.territory{padding:15px;display:grid;gap:7px;text-align:left;background:#fff;color:#16243b;border:1px solid #d9e0f0;border-radius:13px;box-shadow:0 5px 16px #142a5510}.territory:hover{border-color:#4050c3;background:#f7f8ff}.territory strong{font-size:20px}.territory .label{text-transform:uppercase;font-size:11px;letter-spacing:.08em;font-weight:800;color:#4d60a2}.territory small{color:#526079}.headline{margin:12px 0 0}.headline h2{margin:0}.triage{display:grid;gap:11px}.triage h2{margin:0}.triage-line{display:grid;grid-template-columns:minmax(76px,90px) 1fr 26px;align-items:center;gap:10px}.triage-line .bar{margin:0}.triage-line .urgent-bar{background:#dd7444}.triage-line .priority-bar{background:#d9a62f}.card strong{color:#2635a0}.summary-note{font-size:13px}.grid input:focus,.grid select:focus{border-color:#4452bf}dialog::backdrop{background:#111c32a5}.pipeline{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.pipeline span{background:#edf0f7;padding:4px 8px;border-radius:7px;font-size:12px}.pipeline [aria-current=step]{background:#2936ac;color:#fff}.seed-guide{border-left:3px solid #8995ff;padding-left:12px}
+@media(max-width:850px){aside{width:auto;padding:14px}main{margin:0}.hero{padding:24px}.hero h1{font-size:38px}}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.hero-art{display:none}.territories{grid-template-columns:1fr}.territory{grid-template-columns:1fr auto;align-items:center}.territory .label{grid-column:1/-1}.territory strong{font-size:18px}}
+.gantt{display:grid;grid-template-columns:minmax(94px,190px) minmax(0,1fr);align-items:center;gap:9px;font-size:12px}.gantt-axis{display:flex;justify-content:space-between;color:#526079;font-size:11px}.gantt-track{position:relative;height:13px;border-radius:5px;background:#f0f2fa}.gantt-track div{position:absolute;border-radius:5px;height:100%;background:#cbd2f6;overflow:hidden}.gantt-track i{display:block;background:#4152c7;height:100%}:root{--ink:#132b24;--muted:#4b6259;--pine:#123b2e;--pine-deep:#0d2e25;--lime:#d9f6ad;--paper:#f5f6f0;--edge:#dbe5db}
+body{background:var(--paper);color:var(--ink);font-size:15px}
+.skip{position:fixed;left:12px;top:12px;z-index:10;background:#fff;color:#132b24;padding:10px 16px;border-radius:8px;transform:translateY(-150%)}
+.skip:focus{transform:none}
+aside{width:232px;display:flex;flex-direction:column;background:#102e26;border:none;padding:27px 17px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;margin:0 0 39px 4px}
+.brand strong{display:block;font-size:21px;letter-spacing:-.05em;line-height:1.05}
+.brand small,.nav-caption{display:block;color:#b4c8ba;font-size:9px;letter-spacing:.17em;font-weight:800;margin-top:5px}
+.logo{background:var(--lime);color:var(--pine-deep);width:41px;height:41px;flex-shrink:0}
+.nav-caption{margin:0 0 9px 14px}
+nav{gap:5px}
+nav button{display:flex;align-items:center;gap:9px;color:#dbe8df;padding:11px 12px;font-size:13px}
+nav svg,.metric-icon svg,.territory-icon svg,.territory-foot svg,.demo-link svg,.case-icon svg,.empty svg{width:18px;height:18px;flex:none}
+nav button:hover,nav button.active{background:#274b3d;color:white}
+nav button.active{box-shadow:inset 3px 0 #cdeea6}
+.side-info{margin-top:auto;border:1px solid #4e6d5d;border-radius:12px;padding:12px;color:#e6eee8;font-size:12px}
+.side-info small{display:block;color:#b4c8ba;margin:3px 0 0 14px}
+.status-dot{width:7px;height:7px;background:#bce382;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
+main{margin-left:232px;max-width:1660px;padding:18px clamp(22px,3.5vw,55px)}
+header{padding-bottom:17px;min-height:52px;gap:8px}
+.crumb{color:var(--muted);font-weight:600}.crumb span{margin:0 5px;color:#71847a}.crumb strong{color:var(--ink)}
+.demo-tag{background:#e9f1df;border:1px solid #d2e1c8;color:#2e513a}.demo-tag .status-dot{background:#477752}
+.muted,footer{color:var(--muted)}
+.hero{min-height:345px;background:radial-gradient(ellipse at 83% 50%,#255942,transparent 66%),#12382e;border-radius:24px;padding:34px clamp(26px,3.25vw,56px);grid-template-columns:minmax(0,1.1fr) minmax(245px,.9fr);gap:24px;margin-bottom:18px;box-shadow:0 16px 34px #123b2e1b}
+.hero-copy{min-width:0}.eyebrow{font-size:10px;letter-spacing:.15em;font-weight:800;color:#d8e9dc}.hero h1{font-size:clamp(54px,6.5vw,95px);line-height:.89;letter-spacing:-.084em;margin:15px 0 14px;font-weight:820}.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{max-width:380px;font-size:15px;color:#e2efe6;margin:0 0 15px}.hero .actions{margin:0 0 12px}
+.btn{background:var(--pine);border-color:var(--pine);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:750}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.58;cursor:wait}
+.secondary{background:#fff;color:var(--pine);border-color:#b9cbbe}.hero .btn{background:var(--lime);border-color:var(--lime);color:#12291d}.hero .secondary{background:transparent;color:#fff;border-color:#9eb5a6}
+.demo-link{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:3px 0;color:#e6f9d4;font-weight:720;font-size:13px}.demo-link:hover{text-decoration:underline}
+.hero-art{display:block;min-width:0}.map-surface{position:relative;width:100%;min-height:240px;aspect-ratio:1.35;background:#ffffff09;border:1px solid #8aaf9666;border-radius:17px;overflow:hidden}
+.map-surface>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}.map-title{position:absolute;top:12px;left:12px;font-size:9px;font-weight:800;letter-spacing:.13em;color:#dcebe0}
+.map-pin{position:absolute;left:var(--x);top:var(--y);z-index:1;display:flex;align-items:center;gap:6px;transform:translate(-6px,-50%);padding:5px 7px 5px 3px;color:#fff;background:#14382def;border:1px solid #9ac693;border-radius:20px;font-weight:750;font-size:10px;line-height:1.4;white-space:nowrap}
+.map-pin i{width:7px;height:7px;border-radius:50%;background:var(--lime);margin-left:2px}.map-pin:hover{background:var(--lime);color:#183528;z-index:2}.map-pin:hover i{background:#183528}
+.cards{gap:12px;margin-bottom:24px}
+.panel,.card{border-color:var(--edge);box-shadow:0 4px 14px #193c290a;border-radius:16px}
+.metric{padding:13px 15px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 8px}
+.metric .muted{font-size:12px;font-weight:650}.metric strong{color:var(--ink);font-size:30px;line-height:1.03;margin-top:5px}.metric-icon,.case-icon{width:34px;height:34px;border-radius:11px;background:#e5efe5;color:#35634d;display:grid;place-items:center}.metric.alert .metric-icon,.case-icon.hot{background:#fae5db;color:#913718}
+.metric-action{grid-column:1/-1;justify-self:start;font-size:12px;background:none;border:0;color:#8b371b;padding:3px 0 0;font-weight:780;text-decoration:underline;text-underline-offset:3px}
+.headline{margin:0 0 10px;gap:4px}.headline h2{font-size:24px;letter-spacing:-.045em}.section-kicker{color:#4f6a5a;font-size:10px;font-weight:800;letter-spacing:.14em}
+.territories{gap:12px;margin:0 0 17px}.territory{position:relative;overflow:hidden;border-color:var(--edge);padding:13px 15px;gap:1px;border-radius:15px;background:linear-gradient(135deg,#fff,#f0f5e9);transition:transform .16s,border-color .16s}
+.territory.city-02{background:linear-gradient(135deg,#fff,#f8f2e3)}.territory.city-03{background:linear-gradient(135deg,#fff,#edf4f1)}.territory:hover{transform:translateY(-2px);border-color:#668d76;background:#fbfdf9}
+.territory strong{font-size:22px;letter-spacing:-.045em}.territory .label{color:#41614f}.territory small{margin-bottom:4px;color:#4b6259}
+.territory-top,.territory-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;color:var(--muted)}.territory-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e1eee4;color:#39624c}.territory-foot{font-size:12px;border-top:1px solid #d5e3d8;padding-top:7px;font-weight:700}
+.home-grid{align-items:start}.home-grid h2{margin-bottom:0}
+.tag{background:#e7f0e8;color:#285644}.Urgente,.error{background:#fce6de;color:#8f331a}.Prioritaria{background:#faefd0;color:#6e4b13}.notice{background:#e8f1e7}.link{color:#235643}
+.line,th,td{border-color:#e1e9e0}fieldset,input,select,textarea{border-color:#a7bcad;color:var(--ink)}.bar{background:#ecf0e8}.bar i{background:#4a8663}.pipeline [aria-current=step]{background:var(--pine)}
+.case-queue{display:grid;gap:8px}.case-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(170px,auto) minmax(85px,auto);gap:12px;align-items:center;border:1px solid var(--edge);border-radius:12px;padding:11px}.case-main{min-width:0}.case-main small{display:block;color:var(--muted);overflow-wrap:anywhere}.case-tags{display:flex;flex-wrap:wrap;gap:4px}.case-channel,.result-label{color:var(--muted);font-size:12px}.result-label{font-weight:740;padding:3px 0 9px}.case-row .link{overflow-wrap:anywhere}.empty{text-align:center;padding:22px 10px;background:#f7faf4;border:1px dashed #c4d5ca;border-radius:12px}.empty h3,.empty p{margin:5px 0 8px}
+dialog{max-height:92dvh}dialog::backdrop{background:#102e26ad}:focus-visible{outline:3px solid #b26420;outline-offset:3px}h1[tabindex]:focus,main[tabindex]:focus{outline:none}
+@media(max-width:1050px){main{padding-inline:22px}.hero h1{font-size:clamp(49px,6.7vw,74px)}.metric{padding:12px}.metric-icon{width:30px;height:30px}}
+@media(max-width:850px){aside{display:block;width:auto;padding:12px 15px;overflow:visible}.brand{margin:0 0 9px}.brand strong{font-size:19px}.brand small{font-size:8px}.logo{width:34px;height:34px}.logo svg{width:21px}.nav-caption,.side-info{display:none}nav{gap:2px 5px}nav button{padding:7px 8px}.nav svg{width:15px}main{margin:0;padding-top:8px}header{padding-bottom:9px;min-height:41px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){main{padding-inline:13px}nav button{font-size:12px;min-height:36px}.hero{grid-template-columns:1fr;padding:21px 17px;gap:14px;border-radius:18px}.hero h1{font-size:clamp(48px,13vw,72px)}.map-surface{min-height:0;max-height:210px;aspect-ratio:1.65}.hero-art{display:block}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}.territories{grid-template-columns:1fr;gap:8px}.territory{grid-template-columns:1fr 1fr;align-items:start}.territory-top,.territory-foot{grid-column:1/-1}.territory small{align-self:center;justify-self:end}.grid{grid-template-columns:1fr}.case-row{grid-template-columns:auto minmax(0,1fr);gap:5px 8px}.case-tags,.case-channel{grid-column:2}.case-icon{align-self:start}.home-grid .row{gap:6px}.crumb{font-size:12px}}
+@media(max-width:370px){.btn{padding-inline:10px}.map-pin{font-size:9px}.map-title{font-size:8px}.hero-copy .actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style><body><a class="skip" href="#main">Saltar al contenido</a><aside><div class="brand"><span class="logo"></span><div><strong>HuellaSegura</strong><small>PROTECCIÓN ANIMAL</small></div></div><p class="nav-caption">ESPACIO DE TRABAJO</p><nav aria-label="Navegación"></nav><div class="side-info"><span class="status-dot"></span> Demo académica <small>Versión 3.0 · Datos ficticios</small></div></aside><main id="main" tabindex="-1"><header><div class="crumb">HuellaSegura <span> / </span> <strong id="crumb">Inicio</strong></div><span class="tag demo-tag"><i class="status-dot"></i> Prototipo local</span></header><div id="flash" class="notice" role="status"></div><div id="view"></div><footer>Ingeniería de Software II · Equipo MR. JJLL · Los datos se guardan en este navegador.</footer></main><dialog id="dialog" aria-labelledby="detail-title"></dialog><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const paw='<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="19" cy="38" rx="10" ry="15" transform="rotate(-28 19 38)"/><ellipse cx="39" cy="23" rx="11" ry="16" transform="rotate(-10 39 23)"/><ellipse cx="62" cy="23" rx="11" ry="16" transform="rotate(10 62 23)"/><ellipse cx="82" cy="38" rx="10" ry="15" transform="rotate(28 82 38)"/><path d="M49 45c-12 0-15 10-24 19-16 19 1 32 17 25 5-2 9-2 16 0 17 7 32-7 17-25-8-10-13-19-26-19z"/></svg>';
+document.querySelector('.logo').innerHTML=paw;
+const pages={home:'Inicio',report:'Nuevo reporte',lookup:'Consultar caso',inbox:'Central de casos',directory:'Entidades de apoyo',plan:'Plan del proyecto'};
+const states=['Recibido','Asignado','En atención','Cerrado'],levels=['Normal','Prioritaria','Urgente'];
+const entities=[['e1','Red Patas del Norte','Barranquilla','Rescate y valoración'],['e2','Refugio Manos y Huellas','Soledad','Acogida temporal'],['e3','Colectivo Huellas del Río','El Piñón','Enlace comunitario'],['e4','Red Rescate Aburrá','Medellín','Valoración y rescate urbano'],['e5','Red Huellas del Altiplano','Tunja','Atención y acogida temporal']];
+const territories=[
+ ['Medellín','Antioquia','Corredor urbano'],
+ ['Barranquilla','Atlántico','Costa Caribe'],
+ ['Tunja','Boyacá','Altiplano']
+];
+const criteria=[['peligro','Peligro inmediato',3],['lesion','Lesión grave o incapacidad para moverse',3],['maltrato','Señales de maltrato o abandono',2],['vulnerable','Cría o animal expuesto sin refugio',1]];
+const key='huellasegura.demo.v1';
+let view='home',tab='Cronograma',code='',filters={q:'',priority:'',state:'',city:''};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const stamp=()=>new Date().toISOString();
+const event=(label,note='',date=stamp())=>({label,note,date});
+const money=value=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(value);
+const dateLabel=date=>new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Bogota'}).format(new Date(date));
+function suggested(flags){const score=criteria.reduce((n,[k,,w])=>n+(flags.includes(k)?w:0),0);return levels[score>=3?2:score>0?1:0];}
+const priority=c=>c.override||suggested(c.flags);
+function seed(){
+  const cases=[
+    ['HS-A12D4F90','Perro herido junto a la vía','Perro','Barranquilla',['peligro','lesion'],1,'e1','Web'],
+    ['HS-B51E270A','Gata con crías sin refugio','Gato','Medellín',['vulnerable'],0,'','WhatsApp simulado'],
+    ['HS-9BB04A73','Perro desorientado en Tunja','Perro','Tunja',['vulnerable'],2,'e5','Web'],
+    ['HS-920DC8A1','Gato atrapado en una bodega','Gato','Barranquilla',['peligro'],0,'','Web'],
+    ['HS-F3724DA8','Perra en recuperación','Perro','Medellín',[],3,'e4','Web'],
+    ['HS-C63A24B1','Perro atendido por la red vecinal','Perro','El Piñón',[],3,'e3','Web']
+  ].map(([id,title,species,city,flags,index,entity,channel],i)=>{
+    const date=new Date(Date.now()-(i+1)*3600000).toISOString();
+    return {id,title,species,city,flags,entity,channel,date,state:states[index],location:'Sector de ejemplo',description:title+'. Registro ficticio para la demostración.',override:'',photo:'',history:states.slice(0,index+1).map(s=>event(s,'Movimiento de ejemplo',date))};
+  });
+  return {cases,progress:{},risk:{},reserve:10};
+}
+function read(){const raw=localStorage.getItem(key);if(!raw)return seed();const value=JSON.parse(raw);if(!Array.isArray(value.cases)||!value.progress||!value.risk||!Number.isFinite(value.reserve))throw Error('Datos locales inválidos.');return value;}
+let data;
+try{data=read();}catch{data=seed();queueMicrotask(()=>flash('No se pudieron leer los datos locales.'));}
+function save(update){try{const latest=read();const next=update(latest);localStorage.setItem(key,JSON.stringify(next));data=next;}catch(e){if(e.name==='QuotaExceededError'||e.name==='SecurityError')throw Error('No se pudo guardar en este navegador. Revisa el almacenamiento local o prueba con una foto más pequeña.');throw e;}}
+function flash(msg=''){$('flash').textContent=msg;}
+function errorAt(id,msg){$(id).textContent=msg;}
+const tag=v=>'<span class="tag '+(levels.includes(v)?v:'')+'">'+esc(v)+'</span>';
+const icons={home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',report:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8m-4-4h8"/>',lookup:'<circle cx="10" cy="10" r="5"/><path d="m14 14 5 5"/>',inbox:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 13h4l2 2h4l2-2h4"/>',directory:'<circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-13a3 3 0 0 1 0 6m1 2a4 4 0 0 1 3 4v1"/>',plan:'<path d="M5 19V5m0 14h14M9 15v-3m4 3V8m4 7v-5"/>',alert:'<path d="m12 3 10 17H2zM12 9v4m0 3h.01"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',pin:'<path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>'};
+const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+const card=(v,t,key,extra='')=>'<div class="card metric '+key+'"><div><span class="muted">'+esc(t)+'</span><strong>'+esc(v)+'</strong></div><span class="metric-icon">'+ico(key)+'</span>'+extra+'</div>';
+const head=(t,d)=>'<h1>'+t+'</h1><p class="intro muted">'+d+'</p>';
+const navBtn=(t,p,secondary=false)=>'<button type="button" class="btn '+(secondary?'secondary':'')+'" data-page="'+p+'">'+t+'</button>';
+const opts=(values,selected='')=>values.map(v=>'<option'+(v===selected?' selected':'')+'>'+esc(v)+'</option>').join('');
+const caseBtn=c=>'<button class="link" type="button" data-case="'+esc(c.id)+'">'+esc(c.title)+'</button>';
+function home(){
+ const open=data.cases.filter(c=>c.state!=='Cerrado'), urgent=open.filter(c=>priority(c)==='Urgente');
+ const region=[
+ ['Medellín','Antioquia','Corredor urbano','37%','58%','01'],
+ ['Barranquilla','Atlántico','Costa Caribe','48%','24%','02'],
+ ['Tunja','Boyacá','Altiplano','61%','51%','03']
+ ];
+ const map='<svg viewBox="0 0 380 280" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="mgrid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0v23" fill="none" stroke="#bdd5c4" stroke-opacity=".19"/></pattern><radialGradient id="mglow"><stop stop-color="#a9d68d" stop-opacity=".25"/><stop offset="1" stop-color="#153c31" stop-opacity="0"/></radialGradient></defs><rect width="380" height="280" fill="url(#mgrid)"/><ellipse cx="181" cy="141" rx="180" ry="140" fill="url(#mglow)"/><path d="m113 20 25 13 23-9 17 16 28-15 30 14 28-12 15 21-18 19-8 27-16 12 8 20 32 13 12 25-13 17 21 24-10 22-33-3-19 19-24-13-21 33-32-13-9-27-24-15 8-26-20-22 9-18-23-23 7-21-10-22 16-23-6-21z" fill="#315e46" stroke="#8fb7a1" stroke-opacity=".7" stroke-width="1.6"/><g fill="none" stroke="#82a994" stroke-opacity=".45"><path d="M116 89c56 17 84 12 145-13M116 149c55-40 100-54 128-22M128 207c31-9 81-30 118-65M155 237c17-42 8-70 21-112 11-37 30-52 42-101M218 251c10-36 20-61 54-77"/><path d="M182 67 141 162l91-19z" stroke="#dbf7a1" stroke-width="2" stroke-dasharray="4 6"/></g><g fill="none" stroke="#d3f6ab" stroke-opacity=".38"><circle cx="182" cy="67" r="22"/><circle cx="141" cy="162" r="22"/><circle cx="232" cy="143" r="22"/></g></svg>';
+ return '<section class="hero"><div class="hero-copy"><span class="eyebrow"><i class="status-dot"></i> CENTRAL DE PROTECCIÓN ANIMAL</span><h1>Cada huella<br><em>cuenta.</em></h1><p>Reporta a un animal en riesgo, organiza la atención por ciudad y sigue el caso hasta el cierre.</p><div class="actions">'+navBtn('Registrar un reporte','report')+navBtn('Consultar por código','lookup',true)+'</div><button class="demo-link" type="button" data-demo>Ver demo guiada de Medellín '+ico('arrow')+'</button></div><div class="hero-art"><div class="map-surface">'+map+'<span class="map-title">COLOMBIA · COBERTURA DE DEMO</span>'+region.map(([city,,,x,y])=>'<button type="button" class="map-pin" data-area="'+city+'" style="--x:'+x+';--y:'+y+'"><i></i><span>'+city+'</span></button>').join('')+'</div></div></section>'+
+ '<div class="cards">'+card(data.cases.length,'Reportes','inbox')+card(open.length,'Casos activos','plan')+card(urgent.length,'Urgentes activos','alert','<button class="metric-action" data-urgent type="button">Ver urgencias</button>')+card(data.cases.length-open.length,'Cerrados','check')+'</div>'+
+ '<div class="row headline"><div><span class="section-kicker">COBERTURA DE LA DEMO</span><h2>Operación por territorio</h2></div><span class="muted summary-note">Selecciona una ciudad para ver sus casos</span></div>'+
+ '<div class="territories">'+region.map(([city,dept,zone,,,idx])=>{
+  const active=open.filter(c=>norm(c.city)===norm(city)), critical=active.filter(c=>priority(c)==='Urgente').length;
+  return '<button class="territory city-'+idx+'" type="button" data-area="'+city+'"><span class="territory-top"><span class="label">'+dept+'</span><span class="territory-icon">'+ico('pin')+'</span></span><strong>'+city+'</strong><small>'+zone+'</small><span class="territory-foot"><span>'+active.length+' '+(active.length===1?'activo':'activos')+' · '+critical+' '+(critical===1?'urgente':'urgentes')+'</span>'+ico('arrow')+'</span></button>';
+ }).join('')+'</div>'+
+ '<div class="grid home-grid"><section class="panel"><div class="row"><h2>Casos urgentes</h2><button type="button" class="btn secondary" data-urgent>Abrir casos urgentes</button></div>'+(urgent.length?urgent.slice(0,4).map(c=>'<div class="line row"><div>'+caseBtn(c)+'<div class="muted">'+esc(c.city)+' · '+esc(c.id)+'</div></div>'+tag(c.state)+'</div>').join(''):'<p class="muted">No hay reportes urgentes abiertos.</p>')+'</section><section class="panel triage"><h2>Prioridad de casos activos</h2>'+[...levels].reverse().map(l=>{
+  const count=open.filter(c=>priority(c)===l).length;
+  return '<div class="triage-line"><span>'+l+'</span><div class="bar" aria-hidden="true"><i class="'+(l==='Urgente'?'urgent-bar':l==='Prioritaria'?'priority-bar':'')+'" style="width:'+(open.length?count/open.length*100:0)+'%"></i></div><strong>'+count+'</strong></div>';
+ }).join('')+'</section></div>';
+}
+function report(){
+ return head('Registrar un reporte','Al guardar recibirás un código para consultar el estado del caso.')+
+ '<div class="grid"><form class="panel fields" id="report"><label class="full">Canal de entrada<select name="channel">'+opts(['Web','WhatsApp simulado'])+'</select></label><label class="full">Título breve<input name="title" required minlength="5" maxlength="90" placeholder="Ej. Perro herido junto a la vía"></label><label>Animal<select name="species">'+opts(['Perro','Gato','Otro','Sin identificar'])+'</select></label><label>Municipio<input name="city" required minlength="2" maxlength="60" list="municipalities" placeholder="Ej. Medellín"><datalist id="municipalities">'+territories.map(([city,dept])=>'<option value="'+city+'">'+dept+'</option>').join('')+'</datalist></label><label class="full">Sector o punto de referencia<input name="location" required minlength="4" maxlength="120"></label><label class="full">¿Qué ocurrió?<textarea name="description" required minlength="12" maxlength="1000"></textarea></label><fieldset class="full"><legend>Señales de riesgo</legend>'+criteria.map(([k,label])=>'<label class="check"><input type="checkbox" name="flags" value="'+k+'">'+label+'</label>').join('')+'</fieldset><label class="full">Foto opcional<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG o WebP de hasta 8 MB</small></label><label class="full check"><input type="checkbox" required>Confirmo que omití datos personales y puedo usar la información en la demo.</label><div class="full"><button class="btn">Guardar reporte</button><p id="report-error" class="error" role="alert"></p></div></form><section class="panel"><h2>Prioridad sugerida</h2><p class="seed-guide"><button class="btn secondary" type="button" data-scenario>Cargar caso de demo en Medellín</button></p><div id="suggestion" aria-live="polite">'+tag('Normal')+'</div><p>El peligro inmediato y las lesiones graves generan prioridad urgente. La bandeja permite revisar la sugerencia y dejar un motivo.</p><div class="notice">La opción WhatsApp identifica un reporte simulado. La demostración funciona sin conexión.</div></section></div>';
+}
+function history(c,publicView=false){return [...c.history].reverse().filter(e=>!publicView||states.includes(e.label)).map(e=>'<div class="line"><strong>'+esc(e.label)+'</strong><div class="muted">'+esc(dateLabel(e.date))+'</div>'+(publicView?'':'<div>'+esc(e.note)+'</div>')+'</div>').join('');}
+function lookup(){
+ const c=data.cases.find(c=>c.id===code);
+ return head('Consultar un caso','Usa el código de seguimiento que se generó al guardar.')+'<div class="grid"><section class="panel"><form id="lookup"><label>Código de seguimiento<input name="code" value="'+esc(code)+'" placeholder="HS-A12D4F90" required maxlength="20"></label><p><button class="btn">Consultar estado</button></p></form><p class="muted"><button class="link" type="button" data-code="HS-A12D4F90">Probar con un código de ejemplo</button></p></section><section class="panel" aria-live="polite">'+(c?'<div class="row"><h2>'+esc(c.title)+'</h2>'+tag(c.state)+'</div><p>'+esc(c.id)+' · '+tag(priority(c))+'</p><div class="actions"><button type="button" class="btn secondary" data-copy="'+esc(c.id)+'">Copiar código</button><button type="button" class="link" data-queue="'+esc(c.id)+'">Abrir en la central</button></div><h3>Historial de estados</h3>'+history(c,true):code?'<h2>Código no encontrado</h2><p>Verifica el código e inténtalo otra vez.</p>':'<h2>Seguimiento por código</h2><p>Aquí verás el estado, la prioridad y las fechas del caso.</p>')+'</section></div>';
+}
+function filtered(){
+ return data.cases.filter(c=>(!filters.q||norm([c.title,c.city,c.id,c.species].join(' ')).includes(norm(filters.q)))&&(!filters.priority||priority(c)===filters.priority)&&(!filters.state||c.state===filters.state)&&(!filters.active||c.state!=='Cerrado')&&(!filters.city||norm(c.city)===norm(filters.city))).sort((a,b)=>levels.indexOf(priority(b))-levels.indexOf(priority(a))||b.date.localeCompare(a.date));
+}
+function rows(){
+ const items=filtered();
+ return '<div class="result-label">'+items.length+(items.length===1?' caso encontrado':' casos encontrados')+'</div>'+(items.length?'<div class="case-queue">'+items.map(c=>'<article class="case-row"><span class="case-icon '+(priority(c)==='Urgente'?'hot':'')+'">'+ico(priority(c)==='Urgente'?'alert':'inbox')+'</span><div class="case-main">'+caseBtn(c)+'<small>'+esc(c.city)+' · '+esc(c.id)+'</small></div><span class="case-tags">'+tag(priority(c))+' '+tag(c.state)+'</span><small class="case-channel">'+esc(c.channel)+'</small></article>').join('')+'</div>':'<div class="empty">'+ico('lookup')+'<h3>No encontramos casos</h3><p class="muted">Prueba con otro código o quita algún filtro.</p><button class="btn secondary" data-clear type="button">Quitar filtros</button></div>');
+}
+function inbox(){return head('Bandeja operativa','Revisa reportes, evidencia, asignación y cambios de estado.')+'<section class="panel stack"><div class="row"><h2>Filtros de casos</h2><button type="button" class="btn secondary" data-clear>Limpiar filtros</button></div><div class="fields"><label>Buscar<input data-filter="q" value="'+esc(filters.q)+'" placeholder="Código, título, municipio o animal"></label><label>Territorio<select data-filter="city"><option value="">Todos</option>'+opts([...new Set([...territories.map(t=>t[0]),...data.cases.map(c=>c.city)])].sort((a,b)=>a.localeCompare(b,'es')),filters.city)+'</select></label><label>Prioridad<select data-filter="priority"><option value="">Todas</option>'+opts(levels,filters.priority)+'</select></label><label>Estado<select data-filter="state"><option value="">Todos</option>'+opts(states,filters.state)+'</select></label></div><div id="rows" class="table" aria-live="polite">'+rows()+'</div></section>';}
+function directory(){return head('Entidades de apoyo','Directorio ficticio para ensayar asignaciones por municipio.')+'<div class="stack">'+entities.map(([id,name,city,service])=>'<article class="panel row"><div><h2>'+name+'</h2><span class="muted">'+city+' · '+service+'</span></div>'+tag(data.cases.filter(c=>c.entity===id&&c.state!=='Cerrado').length+' casos abiertos')+'</article>').join('')+'</div>';}
+
+const phases=[["INICIO Y PLANEACIÓN",[["Definir alcance del MVP y objetivos","26/10/26",3,"Luis Guillermo","28/10/26"],["Plan, EDT, presupuesto y riesgos","29/10/26",4,"Luis Guillermo + equipo","01/11/26"],["Aprobación de plan de trabajo","01/11/26",0,"Equipo MR. JJLL","01/11/26"]]],["ANÁLISIS DE REQUISITOS",[["Revisar SRS y criterios de aceptación","02/11/26",4,"Sandra Johana","05/11/26"],["Refinar historias RF-01 a RF-10","06/11/26",4,"Sandra + Kelly","09/11/26"],["Validar integraciones, roles y datos","10/11/26",3,"Luis Miguel + Luis Guillermo","12/11/26"],["Línea base de requisitos","12/11/26",0,"Equipo MR. JJLL","12/11/26"]]],["DISEÑO",[["Arquitectura FastAPI + web + WhatsApp","13/11/26",5,"Luis Miguel","17/11/26"],["Modelo PostgreSQL: casos y fundaciones","18/11/26",5,"Luis Miguel","22/11/26"],["Diseño pantallas y flujo de reportes","13/11/26",7,"Kelly Johana","19/11/26"],["Revisión técnica y UX","22/11/26",0,"Equipo MR. JJLL","22/11/26"]]],["DESARROLLO",[["Configurar Git, entorno y BD","23/11/26",4,"Luis Miguel + Luis Guillermo","26/11/26"],["Sprint 1: roles, reporte web y fotos","27/11/26",14,"Kelly + Luis Miguel","10/12/26"],["Sprint 2: urgencia, fundaciones, estados","11/12/26",14,"Luis Miguel + Sandra","24/12/26"],["Sprint 3: WhatsApp, avisos y consulta","25/12/26",14,"Luis Guillermo + equipo","07/01/27"],["Funciones MVP integradas","07/01/27",0,"Equipo MR. JJLL","07/01/27"]]],["PRUEBAS Y CALIDAD",[["Pruebas funcionales e integración RF","08/01/27",7,"Sandra Johana + equipo","14/01/27"],["Pruebas de usabilidad y seguridad RNF","15/01/27",7,"Sandra + Kelly","21/01/27"],["Resolver defectos y verificar regresión","22/01/27",5,"Luis Miguel + Kelly","26/01/27"]]],["DESPLIEGUE Y CIERRE",[["Desplegar demo en VPS Linux","27/01/27",3,"Luis Guillermo + Luis Miguel","29/01/27"],["Validación con usuarios de prueba","30/01/27",3,"Sandra Johana","01/02/27"],["Manual, evidencias y sustentación","02/02/27",4,"Equipo MR. JJLL","05/02/27"],["Entrega final del MVP","05/02/27",0,"Equipo MR. JJLL","05/02/27"]]]];
+const risks=[
+ ['Fallo en la integración con WhatsApp',4,5,'Validar webhooks y mantener el formulario web.'],
+ ['Baja disponibilidad del equipo',4,4,'Asignar horas realistas y revisar la carga semanal.'],
+ ['Crecimiento del alcance',3,4,'Controlar cambios y mantener el alcance del MVP.'],
+ ['Exposición de datos y ubicaciones',3,5,'Minimizar datos y restringir el acceso.'],
+ ['Sin fundaciones voluntarias',4,4,'Validar cobertura y dejar los casos pendientes.'],
+ ['Falla del servidor o pérdida de archivos',3,4,'Realizar respaldos y probar la restauración.'],
+ ['Clasificación de urgencia incorrecta',3,5,'Revisar la prioridad y registrar ajustes.'],
+ ['Costos superiores a la estimación',3,3,'Vigilar el consumo y mantener una reserva.'],
+ ['Pruebas insuficientes de extremo a extremo',3,4,'Probar los flujos críticos y verificar regresiones.'],
+ ['Fallo de integración web/API',3,4,'Documentar contratos e integrar por sprint.'],
+ ['Formulario difícil de entender',3,3,'Probar con usuarios y simplificar el texto.'],
+ ['Carga excesiva o maliciosa de fotos',3,4,'Validar el tamaño y el formato de las imágenes.']
+];
+const budget=[
+ ['Recursos humanos',['Horas/semana','Semanas','Valor/hora'],[['Coordinación',5,14,55000],['Análisis y QA',6,9,40000],['UX y frontend',8,9,45000],['Backend y API',9,9,60000],['Integraciones',5,7,60000],['Pruebas conjuntas',7,3,40000],['Documentación',6,2,35000]]],
+ ['Tecnología y software',['Cantidad','Meses','Costo mensual'],[['Figma',1,3,60000],['Servidor',1,2,150000],['Dominio',1,1,60000],['Base de datos',1,3,120000],['WhatsApp',1,2,200000],['GitHub',1,4,20000],['CI/CD',1,3,40000]]],
+ ['Hardware y equipos',['Cantidad','Uso','Valor del equipo'],[['Computadores',4,.15,4500000],['Teléfonos',2,.10,2500000]]],
+ ['Otros costos',['Cantidad','Veces','Valor unitario'],[['Papelería',1,1,0],['Transporte',2,2,25000],['Formación',1,1,50000],['Conectividad',4,3,50000],['Pruebas y respaldo',1,1,100000]]]
+];
+function phaseProgress(tasks,p){return Math.round(tasks.reduce((n,t,i)=>n+t[2]*(data.progress[p+'-'+i]||0),0)/tasks.reduce((n,t)=>n+t[2],0));}
+function gantt(){
+ const day=d=>{const [dd,mm,yy]=d.split('/').map(Number);return Date.UTC(2000+yy,mm-1,dd)/86400000;};
+ const first=day('26/10/26'), span=day('05/02/27')-first+1;
+ return '<section class="panel"><h2>Cronograma por fase</h2><div class="gantt"><span></span><div class="gantt-axis"><span>26 oct.</span><span>30 nov.</span><span>4 ene.</span><span>5 feb.</span></div>'+
+ phases.map(([name,tasks],i)=>{
+   const left=(Math.min(...tasks.map(t=>day(t[1])))-first)*100/span;
+   const width=(Math.max(...tasks.map(t=>day(t[4])))-first+1)*100/span-left;
+   const progress=phaseProgress(tasks,i);
+   return '<span>'+esc(name.toLowerCase().replace(/^./,c=>c.toUpperCase()))+'</span><div class="gantt-track" role="img" aria-label="Avance '+progress+' por ciento"><div style="left:'+left+'%;width:'+width+'%"><i style="width:'+progress+'%"></i></div></div>';
+ }).join('')+'</div></section>';
+}
+function schedule(){
+ const tasks=phases.flatMap(([,t])=>t);
+ return '<div class="cards">'+card(phases.length,'Fases')+card(tasks.length,'Tareas e hitos')+card(Object.values(data.progress).filter(n=>n===100).length,'Completados')+card('05/02/27','Fin previsto')+'</div>'+gantt()+phases.map(([name,items],p)=>{
+   const pct=phaseProgress(items,p);
+   return '<details class="panel" '+(p===0?'open':'')+'><summary>'+name+' · '+pct+' %</summary><div class="bar"><i style="width:'+pct+'%"></i></div><div class="table"><table><thead><tr><th>Tarea o hito</th><th>Inicio</th><th>Fin</th><th>Días</th><th>Responsable</th><th>Avance</th></tr></thead><tbody>'+items.map(([n,start,days,owner,end],i)=>{
+     const id=p+'-'+i,v=data.progress[id]||0;
+     return '<tr><td>'+(!days?'◆ ':'')+esc(n)+'</td><td>'+start+'</td><td>'+end+'</td><td>'+days+'</td><td>'+esc(owner)+'</td><td>'+(days?'<input aria-label="Avance de '+esc(n)+'" type="number" min="0" max="100" step="1" value="'+v+'" data-progress="'+id+'"> %':'<label class="check"><input type="checkbox" data-progress="'+id+'" '+(v===100?'checked':'')+'> Cumplido</label>')+'</td></tr>';
+   }).join('')+'</tbody></table></div></details>';
+ }).join('');
+}
+function riskTable(){
+ const statuses=['Planificado','En seguimiento','Bajo control'];
+ return '<div class="cards">'+card(risks.length,'Riesgos registrados')+card(risks.filter(r=>r[1]*r[2]>=12).length,'Altos o muy altos')+card(Object.values(data.risk).filter(x=>x===statuses[1]).length,'En seguimiento')+card(Object.values(data.risk).filter(x=>x===statuses[2]).length,'Bajo control')+'</div><div class="panel table"><table><thead><tr><th>Riesgo y respuesta</th><th>Probabilidad × impacto</th><th>Estado</th></tr></thead><tbody>'+risks.map(([n,p,i,action],j)=>'<tr><td><strong>R-'+String(j+1).padStart(3,'0')+' · '+esc(n)+'</strong><div class="muted">'+esc(action)+'</div></td><td>'+p+' × '+i+' = '+p*i+' '+tag(p*i>=20?'Muy alto':p*i>=12?'Alto':'Medio')+'</td><td><select aria-label="Estado de '+esc(n)+'" data-risk="'+j+'">'+opts(statuses,data.risk[j]||statuses[0])+'</select></td></tr>').join('')+'</tbody></table></div>';
+}
+const subtotal=items=>items.reduce((sum,[,a,b,c])=>sum+Math.round(a*b*c),0);
+function finance(){
+ const direct=budget.reduce((sum,[,,items])=>sum+subtotal(items),0),reserve=Math.round(direct*data.reserve/100);
+ return '<div class="cards">'+card(money(direct),'Costo directo')+card(money(reserve),'Imprevistos')+card(money(direct+reserve),'Total estimado')+'<label class="card">Reserva (%)<input id="reserve" type="number" value="'+data.reserve+'" min="0" max="100" step="1"></label></div>'+budget.map(([name,columns,items])=>'<details class="panel"><summary>'+name+' · '+money(subtotal(items))+'</summary><div class="table"><table><thead><tr><th>Concepto</th>'+columns.map(n=>'<th>'+n+'</th>').join('')+'<th>Subtotal</th></tr></thead><tbody>'+items.map(([n,a,b,c])=>'<tr><td>'+n+'</td><td>'+a+'</td><td>'+(name==='Hardware y equipos'?Math.round(b*100)+' %':b)+'</td><td>'+money(c)+'</td><td>'+money(Math.round(a*b*c))+'</td></tr>').join('')+'</tbody></table></div></details>').join('')+'<p class="muted">Estimaciones académicas en pesos colombianos.</p>';
+}
+const planViews={Cronograma:schedule,Riesgos:riskTable,Presupuesto:finance};
+function plan(){
+ return head('Plan del proyecto','Consulta la línea base del PDF y actualiza el seguimiento local.')+'<div class="actions">'+Object.keys(planViews).map(t=>'<button type="button" class="btn '+(t===tab?'':'secondary')+'" data-tab="'+t+'" aria-pressed="'+(t===tab)+'">'+t+'</button>').join('')+'</div><div id="plan-body" class="stack">'+planViews[tab]()+'</div>';
+}
+function render(){
+ document.querySelector('nav').innerHTML=Object.entries(pages).map(([p,n])=>'<button type="button" data-page="'+p+'" '+(view===p?'class="active" aria-current="page"':'')+'>'+ico(p)+'<span>'+n+'</span></button>').join('');
+ $('crumb').textContent=pages[view];
+ $('view').innerHTML=({home,report,lookup,inbox,directory,plan}[view])();
+}
+function go(p,msg=''){view=p;render();const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo(0,0);flash(msg);}
+function showCase(id){
+ const c=data.cases.find(item=>item.id===id);
+ if(!c)return;
+ const pos=states.indexOf(c.state),d=$('dialog');
+ const available=states.slice(pos,pos+2);
+ const matching=[...entities].sort((a,b)=>Number(norm(b[2])===norm(c.city))-Number(norm(a[2])===norm(c.city)));
+ d.innerHTML='<div class="row"><div class="muted">'+esc(c.id)+'</div><button class="btn secondary" type="button" data-close>Cerrar</button></div><h2 id="detail-title">'+esc(c.title)+'</h2><p>'+tag(c.state)+' '+tag(priority(c))+'</p><div class="pipeline" aria-label="Etapas de atención">'+states.map(state=>'<span '+(state===c.state?'aria-current="step"':'')+'>'+state+'</span>').join('')+'</div><p><strong>'+esc(c.species)+' · '+esc(c.city)+'</strong><br>'+esc(c.location)+'</p><p>'+esc(c.description)+'</p>'+(c.photo&&/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(c.photo)?'<img class="evidence" alt="Foto del reporte" src="'+c.photo+'">':'')+'<p class="muted">Sugerencia automática: '+suggested(c.flags)+(c.flags.length?' · '+esc(criteria.filter(([k])=>c.flags.includes(k)).map(([,name])=>name).join(' · ')):' · Sin señales marcadas')+'</p>'+
+ (c.state==='Cerrado'?'':'<form id="edit" class="fields" data-id="'+esc(c.id)+'" data-revision="'+c.history.length+'"><label>Entidad<select name="entity"><option value="">Sin asignar</option>'+matching.map(([id,n,city])=>'<option value="'+id+'" '+(c.entity===id?'selected':'')+'>'+n+' · '+city+(norm(city)===norm(c.city)?' (cobertura local)':'')+'</option>').join('')+'</select></label><label>Estado<select name="state">'+opts(available,c.state)+'</select></label><label>Prioridad<select name="override"><option value="">Automática</option>'+opts(levels,c.override)+'</select></label><label>Motivo o nota<input name="note" maxlength="240" placeholder="Obligatorio al ajustar prioridad o cerrar"></label><div class="full"><button class="btn">Guardar cambios</button><p id="edit-error" class="error" role="alert"></p></div></form>')+
+ '<h3>Historial del caso</h3>'+history(c);
+ if(!d.open)d.showModal();
+}
+async function compress(file){
+ if(!file?.size)return '';
+ if(file.size>8*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Selecciona una imagen JPG, PNG o WebP de hasta 8 MB.');
+ let bitmap;
+ try{bitmap=await createImageBitmap(file);}catch{throw Error('La imagen no se pudo abrir. Selecciona otra foto.');}
+ try{
+   const scale=Math.min(1,960/Math.max(bitmap.width,bitmap.height)), canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+   canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext('2d',{alpha:false});
+   ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+   return canvas.toDataURL('image/jpeg',.74);
+ }finally{bitmap.close();}
+}
+async function createCase(form){
+ if(form.dataset.busy)return;
+ form.dataset.busy='1';
+ const submit=form.querySelector('button'),fields=new FormData(form);
+ submit.disabled=true;errorAt('report-error','');
+ try{
+   const [title,city,location,description]=['title','city','location','description'].map(k=>fields.get(k).trim());
+   if(title.length<5||city.length<2||location.length<4||description.length<12)throw Error('Completa el título, municipio, ubicación y descripción con texto válido.');
+   const photo=await compress(fields.get('photo')),date=stamp(),channel=fields.get('channel'),flags=fields.getAll('flags');
+   let id;
+   save(latest=>{
+     do{id='HS-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();}while(latest.cases.some(c=>c.id===id));
+     const c={id,title,city,location,description,photo,date,channel,flags,species:fields.get('species'),entity:'',override:'',state:'Recibido',history:[event('Recibido','Entrada por '+channel,date)]};
+     return {...latest,cases:[c,...latest.cases]};
+   });
+   code=id;
+   if(view==='report')go('lookup','Reporte guardado · Código de seguimiento '+id+'.');
+   else flash('Reporte guardado · '+id+'.');
+ }catch(e){if(form.isConnected)errorAt('report-error',e.message);else flash(e.message);}
+ finally{delete form.dataset.busy;submit.disabled=false;}
+}
+function updateCase(form){
+ const fields=new FormData(form),id=form.dataset.id,entity=fields.get('entity'),override=fields.get('override'),note=fields.get('note').trim();
+ save(latest=>{
+   const c=latest.cases.find(item=>item.id===id);
+   if(!c||c.history.length!==Number(form.dataset.revision))throw Error('El caso cambió. Cierra el detalle y ábrelo de nuevo.');
+   let state=fields.get('state');
+   if(c.state==='Recibido'&&entity)state='Asignado';
+   if(c.state==='Cerrado'||!states.slice(states.indexOf(c.state),states.indexOf(c.state)+2).includes(state))throw Error('El cambio de estado no está disponible.');
+   const selected=entities.find(e=>e[0]===entity);
+   if(state!=='Recibido'&&!selected)throw Error('Selecciona una entidad para avanzar el caso.');
+   if((override!==c.override||state==='Cerrado')&&!note)throw Error('Escribe un motivo para ajustar la prioridad o cerrar el caso.');
+   const details=[];
+   if(entity!==c.entity&&selected)details.push('Entidad: '+selected[1]);
+   if(override!==c.override)details.push('Prioridad: '+(override||suggested(c.flags)));
+   if(note)details.push(note);
+   if(state===c.state&&!details.length)throw Error('Cambia un campo o añade una nota.');
+   const updated={...c,entity,override,state,history:[...c.history,event(state===c.state?'Actualización':state,details.join(' · '))]};
+   return {...latest,cases:latest.cases.map(item=>item.id===id?updated:item)};
+ });
+ $('dialog').close();render();document.querySelector('[data-case="'+id+'"]')?.focus({preventScroll:true});flash('Cambios guardados en '+id+'.');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.page){
+   if(b.dataset.page==='inbox')filters={q:'',priority:'',state:'',city:''};
+   go(b.dataset.page);
+ }
+ if(b.hasAttribute('data-clear')){filters={q:'',priority:'',state:'',city:''};go('inbox');}
+ if(b.dataset.code){code=b.dataset.code;go('lookup');}
+ if(b.dataset.queue){filters={q:b.dataset.queue,priority:'',state:'',city:''};go('inbox');}
+ if(b.dataset.copy){navigator.clipboard?.writeText(b.dataset.copy).then(()=>flash('Código copiado: '+b.dataset.copy),()=>{const i=$('lookup').elements.code;i.focus();i.select();flash('Código seleccionado. Presiona Ctrl+C para copiarlo.');});if(!navigator.clipboard){const i=$('lookup').elements.code;i.focus();i.select();flash('Código seleccionado. Presiona Ctrl+C para copiarlo.');}}
+ if(b.hasAttribute('data-demo')){go('report');document.querySelector('[data-scenario]').click();}
+ if(b.hasAttribute('data-urgent')){filters={q:'',priority:'Urgente',state:'',city:'',active:true};go('inbox');}
+ if(b.dataset.area){filters={q:'',priority:'',state:'',city:b.dataset.area};go('inbox');}
+ if(b.hasAttribute('data-scenario')){
+   const form=$('report');
+   const example={title:'Perro atrapado cerca de la quebrada',city:'Medellín',location:'Punto de referencia ficticio · Laureles',description:'Un perro está atrapado cerca de una quebrada. El terreno es inestable y se requiere apoyo de una entidad de rescate.'};
+   for(const [name,value] of Object.entries(example))form.elements[name].value=value;
+   for(const flag of form.querySelectorAll('[name=flags]'))flag.checked=flag.value==='peligro';
+   $('suggestion').innerHTML=tag('Urgente');
+   form.elements.title.focus();
+   flash('Caso ficticio cargado. Revisa los datos y confirma el uso en la demo antes de guardar.');
+ }
+ if(b.dataset.case)showCase(b.dataset.case);
+ if(b.hasAttribute('data-close'))$('dialog').close();
+ if(b.dataset.tab){tab=b.dataset.tab;render();flash();}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.dataset.filter!==undefined){filters[el.dataset.filter]=el.value;if(el.dataset.filter==='state'||el.dataset.filter==='priority')filters.active=false;$('rows').innerHTML=rows();}
+ if(el.name==='flags')$('suggestion').innerHTML=tag(suggested(new FormData($('report')).getAll('flags')));
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(!el.dataset.progress&&el.dataset.risk===undefined&&el.id!=='reserve')return;
+ try{
+   if(!el.validity.valid||el.value==='')throw Error('Ingresa un entero entre 0 y 100.');
+   if(el.dataset.progress){
+     const p=Number(el.dataset.progress.split('-')[0]),n=el.type==='checkbox'?(el.checked?100:0):Number(el.value);
+     const opened=[...$('plan-body').querySelectorAll('details')].map((d,i)=>d.open?i:-1);
+     save(latest=>({...latest,progress:{...latest.progress,[el.dataset.progress]:n}}));
+     $('plan-body').innerHTML=schedule();
+     $('plan-body').querySelectorAll('details').forEach((d,i)=>d.open=opened.includes(i)||i===p);
+   }
+   if(el.dataset.risk!==undefined){save(latest=>({...latest,risk:{...latest.risk,[el.dataset.risk]:el.value}}));$('plan-body').innerHTML=riskTable();}
+   if(el.id==='reserve'){save(latest=>({...latest,reserve:Number(el.value)}));$('plan-body').innerHTML=finance();}
+   flash('Cambio guardado.');
+ }catch(e){
+   if(el.dataset.progress){const value=data.progress[el.dataset.progress]||0;if(el.type==='checkbox')el.checked=value===100;else el.value=value;}
+   if(el.dataset.risk!==undefined)el.value=data.risk[el.dataset.risk]||'Planificado';
+   if(el.id==='reserve')el.value=data.reserve;
+   flash(e.message);
+ }
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ const form=e.target;
+ if(form.id==='report')void createCase(form);
+ if(form.id==='lookup'){code=new FormData(form).get('code').trim().toUpperCase();go('lookup');}
+ if(form.id==='edit'){try{updateCase(form);}catch(e){errorAt('edit-error',e.message);}}
+});
+window.addEventListener('storage',e=>{if(e.key===key){try{data=read();if(view!=='report'&&!$('dialog').open)render();}catch{flash('No se pudieron leer los datos locales.');}}});
+go('home');
+</script></body></html>
