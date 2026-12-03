@@ -1,4 +1,4 @@
-# HuellaSegura 3.0
+# HuellaSegura 3.1
 
 Prototipo académico de protección animal. Permite registrar casos, priorizarlos, asignar su atención a entidades simuladas y consultar su avance mediante un código.
 
@@ -8,11 +8,11 @@ Abre `index.html` en Chrome o Edge. No requiere instalar dependencias ni configu
 
 ## Recorrido sugerido
 
-1. Abre **Ver demo guiada de Medellín** y confirma el uso de datos ficticios.
-2. Guarda el reporte urgente y copia su código.
-3. Abre el caso en la central. Asígnalo a la entidad de cobertura local y avanza de **Asignado** a **En atención**.
-4. Registra una nota y cierra el caso. Consulta el historial con el código.
-5. Vuelve al inicio y selecciona Barranquilla o Tunja en el mapa para filtrar su bandeja.
+1. En la portada, selecciona **Entrar como reportante** y carga el caso de ejemplo de Medellín.
+2. Confirma que estás usando datos ficticios, guarda el reporte y copia su código de seguimiento.
+3. Selecciona **Cambiar de perfil → Entrar a administración (demo)**. Busca el código en **Central de casos**, asigna una entidad de apoyo y avanza el estado.
+4. Vuelve a la portada y selecciona **Ya tengo un código** para consultar el estado sin mostrar notas internas ni controles de edición.
+5. En el panel administrativo, selecciona Barranquilla o Tunja en el mapa para filtrar la bandeja.
 
 ## Repositorio y GitHub Pages
 
@@ -24,4 +24,4 @@ Documentación: [GitHub Pages: configurar la fuente de publicación](https://doc
 
 ## Alcance
 
-HTML, CSS y JavaScript, sin dependencias externas. Los casos y las entidades son ficticios. WhatsApp es simulado. No es un servicio de emergencias ni un sistema multiusuario.
+HTML, CSS y JavaScript, sin dependencias externas. Los casos y las entidades son ficticios. WhatsApp es simulado. Los perfiles separan la interfaz, no los permisos. No hay inicio de sesión, servidor compartido ni control de acceso por rol. No es un servicio de emergencias ni debe usarse para almacenar datos reales.
