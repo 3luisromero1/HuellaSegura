@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HuellaSegura 3.0 | Central de protección animal</title><meta name="description" content="Prototipo académico para registrar y dar seguimiento a reportes de animales en riesgo.">
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HuellaSegura 3.1 | Central de protección animal</title><meta name="description" content="Prototipo académico para registrar y dar seguimiento a reportes de animales en riesgo.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f6f1;color:#18342c;font:15px/1.5 system-ui,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:224px;background:#123a30;color:white;padding:26px 16px}aside h2{display:flex;align-items:center;gap:10px;margin:0 0 28px;font-size:22px}.logo{display:grid;place-items:center;background:#c0edce;color:#133c30;border-radius:11px;width:42px;height:42px}.logo svg{width:25px;fill:currentColor}nav{display:grid;gap:6px}button{font:inherit;cursor:pointer}nav button{background:none;border:0;color:white;text-align:left;border-radius:8px;padding:10px 13px}nav button:hover,nav button.active{background:#30594b}main{margin-left:224px;padding:22px clamp(16px,4vw,54px);max-width:1650px}header,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}header{padding-bottom:24px}.tag{display:inline-block;padding:4px 10px;border-radius:30px;background:#d8f4e5;color:#144c3b;font-weight:750;font-size:12px}.Urgente,.error{background:#fce6e2;color:#962d23}.Prioritaria{background:#ffefd1;color:#765018}.hero{overflow:hidden;position:relative;background:radial-gradient(ellipse at right,#37785f,transparent 64%),#153f34;color:white;padding:clamp(24px,5vw,55px);border-radius:21px;margin-bottom:18px}.hero>*{position:relative}.hero svg{position:absolute;right:-20px;bottom:-58px;width:290px;fill:#d2f5d8;opacity:.14;transform:rotate(-20deg)}.hero h1{font-size:clamp(36px,5vw,67px);max-width:700px;letter-spacing:-.065em;margin:12px 0}.hero p{max-width:490px;color:#e3f4e9;font-size:17px}.hero .btn{background:#c4f0d3;color:#103c2c}.hero .secondary{background:#154536;color:white;border-color:#94baaa}h1{font-size:36px;line-height:1.06;margin:0 0 10px;letter-spacing:-.04em}h2{font-size:21px;margin:0 0 10px}h3{margin-bottom:7px}.muted,footer{color:#4b665e}.intro{margin:0 0 22px}.btn{display:inline-block;border:1px solid #164838;background:#164838;color:white;border-radius:9px;padding:8px 13px;font-weight:650}.secondary{color:#164838;background:white;border-color:#b9cfc2}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.cards,.grid,.fields,.stack{display:grid;gap:13px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}.grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.fields{grid-template-columns:1fr 1fr}.panel,.card{min-width:0;background:white;border:1px solid #d2e2d8;border-radius:14px;padding:17px}.card strong{display:block;font-size:clamp(19px,2.3vw,31px);letter-spacing:-.04em}.line{border-top:1px solid #d7e6dc;padding:11px 0}.link{border:0;padding:0;background:none;color:#16503d;text-decoration:underline;text-underline-offset:3px;font-weight:750;text-align:left}.full{grid-column:1/-1}label{display:grid;gap:5px;font-weight:650}input,select,textarea{font:inherit;width:100%;min-width:0;border:1px solid #a5c0b2;border-radius:7px;padding:8px 9px;background:white;color:#18342c}textarea{min-height:88px;resize:vertical}fieldset{margin:0;border:1px solid #c0d6c9;border-radius:8px}legend{font-weight:700}.check{display:flex;align-items:center;gap:7px;font-weight:500}.check input{width:auto}.notice{padding:10px 13px;border-radius:9px;background:#e0f1e6;margin:10px 0}.error{padding:8px;border-radius:8px}.notice:empty,.error:empty{display:none}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:8px;border-bottom:1px solid #dae7df}th{color:#4b665e;white-space:nowrap}td input[type=number]{width:74px}summary{cursor:pointer;font-weight:750}.bar{background:#dfebe3;border-radius:10px;height:8px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:#388b68}.evidence{display:block;max-width:100%;max-height:280px;object-fit:contain}dialog{width:min(650px,calc(100% - 24px));max-height:90vh;border:1px solid #c8dcd0;border-radius:15px;padding:20px;color:inherit}dialog::backdrop{background:#112f29a6}footer{margin:22px 0;font-size:13px}:focus-visible{outline:3px solid #a86b12;outline-offset:2px}@media(max-width:850px){aside{position:static;width:auto;padding:13px}aside h2{margin:0 0 10px}nav{display:flex;flex-wrap:wrap}nav button{padding:7px 9px}main{margin:0}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid,.fields{grid-template-columns:1fr}.hero svg{width:180px}.panel,.card{padding:12px}}
  
@@ -61,12 +61,32 @@ dialog{max-height:92dvh}dialog::backdrop{background:#102e26ad}:focus-visible{out
 @media(max-width:370px){.btn{padding-inline:10px}.map-pin{font-size:9px}.map-title{font-size:8px}.hero-copy .actions{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-</style><body><a class="skip" href="#main">Saltar al contenido</a><aside><div class="brand"><span class="logo"></span><div><strong>HuellaSegura</strong><small>PROTECCIÓN ANIMAL</small></div></div><p class="nav-caption">ESPACIO DE TRABAJO</p><nav aria-label="Navegación"></nav><div class="side-info"><span class="status-dot"></span> Demo académica <small>Versión 3.0 · Datos ficticios</small></div></aside><main id="main" tabindex="-1"><header><div class="crumb">HuellaSegura <span> / </span> <strong id="crumb">Inicio</strong></div><span class="tag demo-tag"><i class="status-dot"></i> Prototipo local</span></header><div id="flash" class="notice" role="status"></div><div id="view"></div><footer>Ingeniería de Software II · Equipo MR. JJLL · Los datos se guardan en este navegador.</footer></main><dialog id="dialog" aria-labelledby="detail-title"></dialog><script>
+.switch-role{background:transparent;color:#e8f4e9;border:1px solid #668473;border-radius:9px;padding:8px 11px;margin:14px 0;text-align:left;font-weight:720}
+.switch-role:hover{background:#274b3d}
+[hidden]{display:none!important}
+.gateway{max-width:980px;margin:0 auto}
+.gateway-hero{position:relative;overflow:hidden;min-height:270px;padding:clamp(24px,4.5vw,54px);border-radius:24px;background:radial-gradient(ellipse at 97% 10%,#3b7056,transparent 63%),#12382e;color:#fff}
+.gateway-hero h1{max-width:600px;font-size:clamp(40px,6vw,75px);letter-spacing:-.07em;margin:12px 0}
+.gateway-hero p{font-size:16px;color:#e2efe6;max-width:490px}
+.gateway-hero em{color:var(--lime);font-style:normal}
+.gateway-mark{position:absolute;right:7%;bottom:-25%;width:clamp(140px,25vw,320px);color:var(--lime);opacity:.11;transform:rotate(-16deg);pointer-events:none}
+.gateway-mark svg{display:block;width:100%;fill:currentColor}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.profile{display:flex;align-items:flex-start;flex-direction:column;gap:9px;padding:clamp(17px,2.5vw,29px)}
+.profile h2,.profile p{margin:0}.profile p{font-size:16px}.profile .btn{margin-top:4px}.profile .metric-icon{width:42px;height:42px}
+.profile-kicker{display:block;color:#446452;font-size:13px;font-weight:780}
+.role-notice{padding:13px 15px;border-radius:12px;background:#e8efe4;color:#244b38}.role-notice p{margin:4px 0 0}
+.report-guide{margin:0;padding-left:22px}.report-guide li{padding:4px 0}
+@media(max-width:850px){.switch-role{margin:8px 0 0;padding:6px 9px;font-size:13px}}
+@media(max-width:620px){.profiles{grid-template-columns:1fr;gap:9px}.gateway-hero{min-height:auto;border-radius:18px}.gateway-hero h1{font-size:clamp(37px,10vw,55px)}}
+</style><body><a class="skip" href="#main">Saltar al contenido</a><aside><div class="brand"><span class="logo"></span><div><strong>HuellaSegura</strong><small>PROTECCIÓN ANIMAL</small></div></div><p class="nav-caption" id="nav-caption">ESPACIO DE TRABAJO</p><nav aria-label="Navegación"></nav><button class="switch-role" id="switch-role" type="button" data-role="portal" hidden>Cambiar de perfil</button><div class="side-info"><span class="status-dot"></span> Demo académica <small>Versión 3.1 · Datos ficticios</small></div></aside><main id="main" tabindex="-1"><header><div class="crumb">HuellaSegura <span> / </span> <strong id="crumb">Inicio</strong></div><span class="tag demo-tag" id="mode-tag"></span></header><div id="flash" class="notice" role="status"></div><div id="view"></div><footer>Ingeniería de Software II · Equipo MR. JJLL · Demo académica: usa solo datos ficticios. Los reportes se guardan en este navegador.</footer></main><dialog id="dialog" aria-labelledby="detail-title"></dialog><script>
 "use strict";
 const $=id=>document.getElementById(id);
 const paw='<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="19" cy="38" rx="10" ry="15" transform="rotate(-28 19 38)"/><ellipse cx="39" cy="23" rx="11" ry="16" transform="rotate(-10 39 23)"/><ellipse cx="62" cy="23" rx="11" ry="16" transform="rotate(10 62 23)"/><ellipse cx="82" cy="38" rx="10" ry="15" transform="rotate(28 82 38)"/><path d="M49 45c-12 0-15 10-24 19-16 19 1 32 17 25 5-2 9-2 16 0 17 7 32-7 17-25-8-10-13-19-26-19z"/></svg>';
 document.querySelector('.logo').innerHTML=paw;
-const pages={home:'Inicio',report:'Nuevo reporte',lookup:'Consultar caso',inbox:'Central de casos',directory:'Entidades de apoyo',plan:'Plan del proyecto'};
+const pages={portal:'Elige tu perfil',home:'Panel administrativo',report:'Nuevo reporte',lookup:'Consultar caso',inbox:'Central de casos',directory:'Entidades de apoyo',plan:'Plan del proyecto'};
+const profilePages={portal:['portal'],reporter:['report','lookup'],admin:['home','inbox','directory','plan']};
+const profileNames={portal:'Demo académica',reporter:'Espacio ciudadano',admin:'Administración de demo'};
 const states=['Recibido','Asignado','En atención','Cerrado'],levels=['Normal','Prioritaria','Urgente'];
 const entities=[['e1','Red Patas del Norte','Barranquilla','Rescate y valoración'],['e2','Refugio Manos y Huellas','Soledad','Acogida temporal'],['e3','Colectivo Huellas del Río','El Piñón','Enlace comunitario'],['e4','Red Rescate Aburrá','Medellín','Valoración y rescate urbano'],['e5','Red Huellas del Altiplano','Tunja','Atención y acogida temporal']];
 const territories=[
@@ -76,7 +96,7 @@ const territories=[
 ];
 const criteria=[['peligro','Peligro inmediato',3],['lesion','Lesión grave o incapacidad para moverse',3],['maltrato','Señales de maltrato o abandono',2],['vulnerable','Cría o animal expuesto sin refugio',1]];
 const key='huellasegura.demo.v1';
-let view='home',tab='Cronograma',code='',filters={q:'',priority:'',state:'',city:''};
+let role='portal',view='portal',tab='Cronograma',code='',filters={q:'',priority:'',state:'',city:''};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const stamp=()=>new Date().toISOString();
@@ -113,6 +133,12 @@ const head=(t,d)=>'<h1>'+t+'</h1><p class="intro muted">'+d+'</p>';
 const navBtn=(t,p,secondary=false)=>'<button type="button" class="btn '+(secondary?'secondary':'')+'" data-page="'+p+'">'+t+'</button>';
 const opts=(values,selected='')=>values.map(v=>'<option'+(v===selected?' selected':'')+'>'+esc(v)+'</option>').join('');
 const caseBtn=c=>'<button class="link" type="button" data-case="'+esc(c.id)+'">'+esc(c.title)+'</button>';
+function portal(){
+ return '<div class="gateway"><section class="gateway-hero"><span class="eyebrow">HUELLASEGURA · PROTECCIÓN ANIMAL</span><div class="gateway-mark" aria-hidden="true">'+paw+'</div><h1>Cada huella <em>cuenta.</em></h1><p>Elige qué necesitas hacer. Puedes registrar un reporte como ciudadano o revisar cómo lo atiende el equipo de rescate.</p></section>'+
+ '<div class="profiles"><section class="panel profile"><span class="metric-icon">'+ico('report')+'</span><span class="profile-kicker">ACCESO CIUDADANO</span><h2>Quiero reportar</h2><p class="muted">Registra un animal en riesgo, adjunta una foto opcional y guarda el código para consultar el estado.</p><button class="btn" type="button" data-role="reporter">Entrar como reportante</button><button class="link" type="button" data-role="reporter" data-start="lookup">Ya tengo un código</button></section>'+
+ '<section class="panel profile"><span class="metric-icon">'+ico('inbox')+'</span><span class="profile-kicker">EQUIPO DE ATENCIÓN</span><h2>Administración</h2><p class="muted">Revisa la bandeja, prioriza los casos, asígnalos a una entidad de apoyo y actualiza el estado.</p><button class="btn secondary" type="button" data-role="admin">Entrar a administración (demo)</button></section></div>'+
+ '<div class="role-notice"><strong>Para la sustentación</strong><p>Crea un caso ficticio y cambia de perfil en el mismo navegador para atenderlo. La separación es de interfaz: esta demo no tiene inicio de sesión ni permisos reales.</p></div></div>';
+}
 function home(){
  const open=data.cases.filter(c=>c.state!=='Cerrado'), urgent=open.filter(c=>priority(c)==='Urgente');
  const region=[
@@ -121,7 +147,7 @@ function home(){
  ['Tunja','Boyacá','Altiplano','61%','51%','03']
  ];
  const map='<svg viewBox="0 0 380 280" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="mgrid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0v23" fill="none" stroke="#bdd5c4" stroke-opacity=".19"/></pattern><radialGradient id="mglow"><stop stop-color="#a9d68d" stop-opacity=".25"/><stop offset="1" stop-color="#153c31" stop-opacity="0"/></radialGradient></defs><rect width="380" height="280" fill="url(#mgrid)"/><ellipse cx="181" cy="141" rx="180" ry="140" fill="url(#mglow)"/><path d="m113 20 25 13 23-9 17 16 28-15 30 14 28-12 15 21-18 19-8 27-16 12 8 20 32 13 12 25-13 17 21 24-10 22-33-3-19 19-24-13-21 33-32-13-9-27-24-15 8-26-20-22 9-18-23-23 7-21-10-22 16-23-6-21z" fill="#315e46" stroke="#8fb7a1" stroke-opacity=".7" stroke-width="1.6"/><g fill="none" stroke="#82a994" stroke-opacity=".45"><path d="M116 89c56 17 84 12 145-13M116 149c55-40 100-54 128-22M128 207c31-9 81-30 118-65M155 237c17-42 8-70 21-112 11-37 30-52 42-101M218 251c10-36 20-61 54-77"/><path d="M182 67 141 162l91-19z" stroke="#dbf7a1" stroke-width="2" stroke-dasharray="4 6"/></g><g fill="none" stroke="#d3f6ab" stroke-opacity=".38"><circle cx="182" cy="67" r="22"/><circle cx="141" cy="162" r="22"/><circle cx="232" cy="143" r="22"/></g></svg>';
- return '<section class="hero"><div class="hero-copy"><span class="eyebrow"><i class="status-dot"></i> CENTRAL DE PROTECCIÓN ANIMAL</span><h1>Cada huella<br><em>cuenta.</em></h1><p>Reporta a un animal en riesgo, organiza la atención por ciudad y sigue el caso hasta el cierre.</p><div class="actions">'+navBtn('Registrar un reporte','report')+navBtn('Consultar por código','lookup',true)+'</div><button class="demo-link" type="button" data-demo>Ver demo guiada de Medellín '+ico('arrow')+'</button></div><div class="hero-art"><div class="map-surface">'+map+'<span class="map-title">COLOMBIA · COBERTURA DE DEMO</span>'+region.map(([city,,,x,y])=>'<button type="button" class="map-pin" data-area="'+city+'" style="--x:'+x+';--y:'+y+'"><i></i><span>'+city+'</span></button>').join('')+'</div></div></section>'+
+ return '<section class="hero"><div class="hero-copy"><span class="eyebrow"><i class="status-dot"></i> EQUIPO DE ATENCIÓN · DEMO</span><h1>Central de<br><em>atención.</em></h1><p>Revisa los reportes, organiza la atención por territorio y sigue cada caso hasta el cierre.</p><div class="actions">'+navBtn('Abrir bandeja de casos','inbox')+navBtn('Entidades de apoyo','directory',true)+'</div></div><div class="hero-art"><div class="map-surface">'+map+'<span class="map-title">COLOMBIA · COBERTURA DE DEMO</span>'+region.map(([city,,,x,y])=>'<button type="button" class="map-pin" data-area="'+city+'" style="--x:'+x+';--y:'+y+'"><i></i><span>'+city+'</span></button>').join('')+'</div></div></section>'+
  '<div class="cards">'+card(data.cases.length,'Reportes','inbox')+card(open.length,'Casos activos','plan')+card(urgent.length,'Urgentes activos','alert','<button class="metric-action" data-urgent type="button">Ver urgencias</button>')+card(data.cases.length-open.length,'Cerrados','check')+'</div>'+
  '<div class="row headline"><div><span class="section-kicker">COBERTURA DE LA DEMO</span><h2>Operación por territorio</h2></div><span class="muted summary-note">Selecciona una ciudad para ver sus casos</span></div>'+
  '<div class="territories">'+region.map(([city,dept,zone,,,idx])=>{
@@ -134,13 +160,13 @@ function home(){
  }).join('')+'</section></div>';
 }
 function report(){
- return head('Registrar un reporte','Al guardar recibirás un código para consultar el estado del caso.')+
- '<div class="grid"><form class="panel fields" id="report"><label class="full">Canal de entrada<select name="channel">'+opts(['Web','WhatsApp simulado'])+'</select></label><label class="full">Título breve<input name="title" required minlength="5" maxlength="90" placeholder="Ej. Perro herido junto a la vía"></label><label>Animal<select name="species">'+opts(['Perro','Gato','Otro','Sin identificar'])+'</select></label><label>Municipio<input name="city" required minlength="2" maxlength="60" list="municipalities" placeholder="Ej. Medellín"><datalist id="municipalities">'+territories.map(([city,dept])=>'<option value="'+city+'">'+dept+'</option>').join('')+'</datalist></label><label class="full">Sector o punto de referencia<input name="location" required minlength="4" maxlength="120"></label><label class="full">¿Qué ocurrió?<textarea name="description" required minlength="12" maxlength="1000"></textarea></label><fieldset class="full"><legend>Señales de riesgo</legend>'+criteria.map(([k,label])=>'<label class="check"><input type="checkbox" name="flags" value="'+k+'">'+label+'</label>').join('')+'</fieldset><label class="full">Foto opcional<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG o WebP de hasta 8 MB</small></label><label class="full check"><input type="checkbox" required>Confirmo que omití datos personales y puedo usar la información en la demo.</label><div class="full"><button class="btn">Guardar reporte</button><p id="report-error" class="error" role="alert"></p></div></form><section class="panel"><h2>Prioridad sugerida</h2><p class="seed-guide"><button class="btn secondary" type="button" data-scenario>Cargar caso de demo en Medellín</button></p><div id="suggestion" aria-live="polite">'+tag('Normal')+'</div><p>El peligro inmediato y las lesiones graves generan prioridad urgente. La bandeja permite revisar la sugerencia y dejar un motivo.</p><div class="notice">La opción WhatsApp identifica un reporte simulado. La demostración funciona sin conexión.</div></section></div>';
+ return head('Registrar un reporte','Describe lo que ocurrió. Al guardar recibirás un código para consultar el estado.')+
+ '<div class="grid"><form class="panel fields" id="report"><label class="full">Canal de entrada<select name="channel">'+opts(['Web','WhatsApp simulado'])+'</select></label><label class="full">Título breve<input name="title" required minlength="5" maxlength="90" placeholder="Ej. Perro herido junto a la vía"></label><label>Animal<select name="species">'+opts(['Perro','Gato','Otro','Sin identificar'])+'</select></label><label>Municipio<input name="city" required minlength="2" maxlength="60" list="municipalities" placeholder="Ej. Medellín"><datalist id="municipalities">'+territories.map(([city,dept])=>'<option value="'+city+'">'+dept+'</option>').join('')+'</datalist></label><label class="full">Sector o punto de referencia<input name="location" required minlength="4" maxlength="120"></label><label class="full">¿Qué ocurrió?<textarea name="description" required minlength="12" maxlength="1000"></textarea></label><fieldset class="full"><legend>Señales de riesgo</legend>'+criteria.map(([k,label])=>'<label class="check"><input type="checkbox" name="flags" value="'+k+'">'+label+'</label>').join('')+'</fieldset><label class="full">Foto opcional<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG o WebP de hasta 8 MB</small></label><label class="full check"><input type="checkbox" required>Confirmo que omití datos personales y puedo usar la información en la demo.</label><div class="full"><button class="btn">Guardar reporte</button><p id="report-error" class="error" role="alert"></p></div></form><section class="panel"><h2>¿Qué pasa después?</h2><ol class="report-guide"><li>Guarda el código de seguimiento.</li><li>El equipo revisa el reporte y asigna una entidad de apoyo.</li><li>Consulta el estado con tu código.</li></ol><h3>Prioridad sugerida</h3><p class="seed-guide"><button class="btn secondary" type="button" data-scenario>Cargar caso de demo en Medellín</button></p><div id="suggestion" aria-live="polite">'+tag('Normal')+'</div><p>El peligro inmediato y las lesiones graves generan prioridad urgente. La bandeja permite revisar la sugerencia y dejar un motivo.</p><div class="notice">La opción WhatsApp identifica un reporte simulado. La demostración funciona sin conexión.</div></section></div>';
 }
 function history(c,publicView=false){return [...c.history].reverse().filter(e=>!publicView||states.includes(e.label)).map(e=>'<div class="line"><strong>'+esc(e.label)+'</strong><div class="muted">'+esc(dateLabel(e.date))+'</div>'+(publicView?'':'<div>'+esc(e.note)+'</div>')+'</div>').join('');}
 function lookup(){
  const c=data.cases.find(c=>c.id===code);
- return head('Consultar un caso','Usa el código de seguimiento que se generó al guardar.')+'<div class="grid"><section class="panel"><form id="lookup"><label>Código de seguimiento<input name="code" value="'+esc(code)+'" placeholder="HS-A12D4F90" required maxlength="20"></label><p><button class="btn">Consultar estado</button></p></form><p class="muted"><button class="link" type="button" data-code="HS-A12D4F90">Probar con un código de ejemplo</button></p></section><section class="panel" aria-live="polite">'+(c?'<div class="row"><h2>'+esc(c.title)+'</h2>'+tag(c.state)+'</div><p>'+esc(c.id)+' · '+tag(priority(c))+'</p><div class="actions"><button type="button" class="btn secondary" data-copy="'+esc(c.id)+'">Copiar código</button><button type="button" class="link" data-queue="'+esc(c.id)+'">Abrir en la central</button></div><h3>Historial de estados</h3>'+history(c,true):code?'<h2>Código no encontrado</h2><p>Verifica el código e inténtalo otra vez.</p>':'<h2>Seguimiento por código</h2><p>Aquí verás el estado, la prioridad y las fechas del caso.</p>')+'</section></div>';
+ return head('Consultar un caso','Usa el código de seguimiento que se generó al guardar.')+'<div class="grid"><section class="panel"><form id="lookup"><label>Código de seguimiento<input name="code" value="'+esc(code)+'" placeholder="HS-A12D4F90" required maxlength="20"></label><p><button class="btn">Consultar estado</button></p></form><p class="muted"><button class="link" type="button" data-code="HS-A12D4F90">Probar con un código de ejemplo</button></p></section><section class="panel" aria-live="polite">'+(c?'<div class="row"><h2>'+esc(c.title)+'</h2>'+tag(c.state)+'</div><p>'+esc(c.id)+' · '+tag(priority(c))+'</p><div class="actions"><button type="button" class="btn secondary" data-copy="'+esc(c.id)+'">Copiar código</button></div><h3>Historial de estados</h3>'+history(c,true):code?'<h2>Código no encontrado</h2><p>Verifica el código e inténtalo otra vez.</p>':'<h2>Seguimiento por código</h2><p>Aquí verás el estado, la prioridad y las fechas del caso.</p>')+'</section></div>';
 }
 function filtered(){
  return data.cases.filter(c=>(!filters.q||norm([c.title,c.city,c.id,c.species].join(' ')).includes(norm(filters.q)))&&(!filters.priority||priority(c)===filters.priority)&&(!filters.state||c.state===filters.state)&&(!filters.active||c.state!=='Cerrado')&&(!filters.city||norm(c.city)===norm(filters.city))).sort((a,b)=>levels.indexOf(priority(b))-levels.indexOf(priority(a))||b.date.localeCompare(a.date));
@@ -209,12 +235,32 @@ function plan(){
  return head('Plan del proyecto','Consulta la línea base del PDF y actualiza el seguimiento local.')+'<div class="actions">'+Object.keys(planViews).map(t=>'<button type="button" class="btn '+(t===tab?'':'secondary')+'" data-tab="'+t+'" aria-pressed="'+(t===tab)+'">'+t+'</button>').join('')+'</div><div id="plan-body" class="stack">'+planViews[tab]()+'</div>';
 }
 function render(){
- document.querySelector('nav').innerHTML=Object.entries(pages).map(([p,n])=>'<button type="button" data-page="'+p+'" '+(view===p?'class="active" aria-current="page"':'')+'>'+ico(p)+'<span>'+n+'</span></button>').join('');
+ const nav=document.querySelector('nav');
+ nav.hidden=role==='portal';
+ $('nav-caption').hidden=role==='portal';
+ $('switch-role').hidden=role==='portal';
+ $('nav-caption').textContent=role==='admin'?'EQUIPO DE ATENCIÓN':'ESPACIO CIUDADANO';
+ nav.innerHTML=(role==='portal'?[]:profilePages[role]).map(p=>'<button type="button" data-page="'+p+'" '+(view===p?'class="active" aria-current="page"':'')+'>'+ico(p)+'<span>'+pages[p]+'</span></button>').join('');
  $('crumb').textContent=pages[view];
- $('view').innerHTML=({home,report,lookup,inbox,directory,plan}[view])();
+ $('mode-tag').textContent=profileNames[role];
+ $('view').innerHTML=({portal,home,report,lookup,inbox,directory,plan}[view])();
 }
-function go(p,msg=''){view=p;render();const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo(0,0);flash(msg);}
+function go(p,msg=''){
+ if(!profilePages[role].includes(p))return;
+ view=p;render();const h=$('view').querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo(0,0);flash(msg);
+}
+function switchRole(next,start){
+ if(!Object.hasOwn(profilePages,next))return;
+ const dialog=$('dialog');
+ if(dialog.open)dialog.close();
+ dialog.replaceChildren();
+ filters={q:'',priority:'',state:'',city:''};
+ try{data=read();}catch{ /* Existing error handling applies to saves. */ }
+ role=next;
+ go(next==='reporter'&&start==='lookup'?'lookup':profilePages[next][0]);
+}
 function showCase(id){
+ if(role!=='admin')return;
  const c=data.cases.find(item=>item.id===id);
  if(!c)return;
  const pos=states.indexOf(c.state),d=$('dialog');
@@ -241,7 +287,7 @@ async function compress(file){
  }finally{bitmap.close();}
 }
 async function createCase(form){
- if(form.dataset.busy)return;
+ if(role!=='reporter'||view!=='report'||form.dataset.busy)return;
  form.dataset.busy='1';
  const submit=form.querySelector('button'),fields=new FormData(form);
  submit.disabled=true;errorAt('report-error','');
@@ -249,6 +295,7 @@ async function createCase(form){
    const [title,city,location,description]=['title','city','location','description'].map(k=>fields.get(k).trim());
    if(title.length<5||city.length<2||location.length<4||description.length<12)throw Error('Completa el título, municipio, ubicación y descripción con texto válido.');
    const photo=await compress(fields.get('photo')),date=stamp(),channel=fields.get('channel'),flags=fields.getAll('flags');
+   if(role!=='reporter'||view!=='report'||!form.isConnected)return;
    let id;
    save(latest=>{
      do{id='HS-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();}while(latest.cases.some(c=>c.id===id));
@@ -262,6 +309,7 @@ async function createCase(form){
  finally{delete form.dataset.busy;submit.disabled=false;}
 }
 function updateCase(form){
+ if(role!=='admin')return;
  const fields=new FormData(form),id=form.dataset.id,entity=fields.get('entity'),override=fields.get('override'),note=fields.get('note').trim();
  save(latest=>{
    const c=latest.cases.find(item=>item.id===id);
@@ -285,18 +333,17 @@ function updateCase(form){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
+ if(b.dataset.role){switchRole(b.dataset.role,b.dataset.start);return;}
  if(b.dataset.page){
    if(b.dataset.page==='inbox')filters={q:'',priority:'',state:'',city:''};
    go(b.dataset.page);
  }
  if(b.hasAttribute('data-clear')){filters={q:'',priority:'',state:'',city:''};go('inbox');}
  if(b.dataset.code){code=b.dataset.code;go('lookup');}
- if(b.dataset.queue){filters={q:b.dataset.queue,priority:'',state:'',city:''};go('inbox');}
  if(b.dataset.copy){navigator.clipboard?.writeText(b.dataset.copy).then(()=>flash('Código copiado: '+b.dataset.copy),()=>{const i=$('lookup').elements.code;i.focus();i.select();flash('Código seleccionado. Presiona Ctrl+C para copiarlo.');});if(!navigator.clipboard){const i=$('lookup').elements.code;i.focus();i.select();flash('Código seleccionado. Presiona Ctrl+C para copiarlo.');}}
- if(b.hasAttribute('data-demo')){go('report');document.querySelector('[data-scenario]').click();}
  if(b.hasAttribute('data-urgent')){filters={q:'',priority:'Urgente',state:'',city:'',active:true};go('inbox');}
  if(b.dataset.area){filters={q:'',priority:'',state:'',city:b.dataset.area};go('inbox');}
- if(b.hasAttribute('data-scenario')){
+ if(b.hasAttribute('data-scenario')&&role==='reporter'&&view==='report'){
    const form=$('report');
    const example={title:'Perro atrapado cerca de la quebrada',city:'Medellín',location:'Punto de referencia ficticio · Laureles',description:'Un perro está atrapado cerca de una quebrada. El terreno es inestable y se requiere apoyo de una entidad de rescate.'};
    for(const [name,value] of Object.entries(example))form.elements[name].value=value;
@@ -311,12 +358,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
  const el=e.target;
- if(el.dataset.filter!==undefined){filters[el.dataset.filter]=el.value;if(el.dataset.filter==='state'||el.dataset.filter==='priority')filters.active=false;$('rows').innerHTML=rows();}
- if(el.name==='flags')$('suggestion').innerHTML=tag(suggested(new FormData($('report')).getAll('flags')));
+ if(role==='admin'&&view==='inbox'&&el.dataset.filter!==undefined){filters[el.dataset.filter]=el.value;if(el.dataset.filter==='state'||el.dataset.filter==='priority')filters.active=false;$('rows').innerHTML=rows();}
+ if(role==='reporter'&&view==='report'&&el.name==='flags')$('suggestion').innerHTML=tag(suggested(new FormData($('report')).getAll('flags')));
 });
 document.addEventListener('change',e=>{
  const el=e.target;
- if(!el.dataset.progress&&el.dataset.risk===undefined&&el.id!=='reserve')return;
+ if(role!=='admin'||view!=='plan'||(!el.dataset.progress&&el.dataset.risk===undefined&&el.id!=='reserve'))return;
  try{
    if(!el.validity.valid||el.value==='')throw Error('Ingresa un entero entre 0 y 100.');
    if(el.dataset.progress){
@@ -340,9 +387,9 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  const form=e.target;
  if(form.id==='report')void createCase(form);
- if(form.id==='lookup'){code=new FormData(form).get('code').trim().toUpperCase();go('lookup');}
- if(form.id==='edit'){try{updateCase(form);}catch(e){errorAt('edit-error',e.message);}}
+ if(form.id==='lookup'&&role==='reporter'&&view==='lookup'){code=new FormData(form).get('code').trim().toUpperCase();go('lookup');}
+ if(form.id==='edit'&&role==='admin'){try{updateCase(form);}catch(e){errorAt('edit-error',e.message);}}
 });
 window.addEventListener('storage',e=>{if(e.key===key){try{data=read();if(view!=='report'&&!$('dialog').open)render();}catch{flash('No se pudieron leer los datos locales.');}}});
-go('home');
+go('portal');
 </script></body></html>
